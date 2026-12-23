@@ -14,19 +14,19 @@ entr_warn:
 	@echo "----------------------------------------------------------"
 
 build: mkdir_build
-	cd build; cmake ..
+	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
 	make -C build
 
 build_ninja: mkdir_build
-	cd build; cmake -GNinja ..
+	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -GNinja ..
 	ninja -C build
 
 debug: mkdir_build
-	cd build; cmake -DCMAKE_BUILD_TYPE=Debug ..
+	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Debug ..
 	make -C build
 
 debug_ninja: mkdir_build
-	cd build; cmake -GNinja -DCMAKE_BUILD_TYPE=Debug ..
+	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -GNinja -DCMAKE_BUILD_TYPE=Debug ..
 	ninja -C build
 
 format:
