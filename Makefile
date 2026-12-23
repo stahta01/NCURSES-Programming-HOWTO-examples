@@ -14,7 +14,7 @@ entr_warn:
 	@echo "----------------------------------------------------------"
 
 build: mkdir_build
-	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
+	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -G"Unix Makefiles" ..
 	make -C build
 
 build_ninja: mkdir_build
@@ -22,7 +22,7 @@ build_ninja: mkdir_build
 	ninja -C build
 
 debug: mkdir_build
-	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Debug ..
+	cd build; cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug ..
 	make -C build
 
 debug_ninja: mkdir_build
